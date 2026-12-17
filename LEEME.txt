@@ -1,0 +1,35 @@
+FESTIVAL ONES - ENTREGA 3 (Proyecto completo)
+=============================================
+
+Qué he hecho
+- Flexbox (tema 14): cabecera, menús, tarjetas de artistas y pie de página.
+- Grid (tema 15): estructura de página (cabecera, contenido y pie, con el pie
+  siempre abajo) y galería en rejilla adaptable.
+- Posicionamiento (tema 16): cabecera fija (sticky), etiqueta "agotado" sobre
+  las tarjetas del viernes y enlace de salto por encima de la cabecera.
+  :target con scroll-margin-top para que los enlaces internos no queden tapados.
+- Responsive (tema 17): menú desplegable con <details> (sin JavaScript),
+  utilizable con teclado. Probado a 360, 768, 1024 y 1440 px.
+- Preferencias del usuario: modo oscuro con prefers-color-scheme (solo se
+  redefinen las variables de función; logotipo sobre fondo claro) y
+  prefers-reduced-motion.
+- Transiciones y organización (tema 18): transiciones sobrias en tarjetas,
+  enlaces, menú y botón (sin transition: all); CSS ordenado por secciones,
+  sin colores fuera de :root, sin id ni float.
+
+Comprobaciones
+- Sin desplazamiento horizontal de la página a 360 px
+  (document.documentElement.scrollWidth <= clientWidth en las 7 páginas).
+  Las tablas tienen su propio desplazamiento dentro de .tabla-scroll.
+- Navegable solo con teclado, con el foco siempre visible.
+- Contraste del modo oscuro calculado: texto 15,9:1, enlaces 9,2:1,
+  texto suave 9,4:1, borde de campos 6,5:1.
+- CSS validado en el validador W3C (CSS 3 + SVG): 0 errores. Hay 4
+  advertencias sobre variables CSS, que el validador no comprueba
+  estáticamente.
+
+Aclaraciones
+- El único !important está en el bloque de prefers-reduced-motion, como
+  indican los apuntes.
+- El menú en escritorio usa ::details-content, una propiedad reciente que
+  puede no funcionar en navegadores antiguos.

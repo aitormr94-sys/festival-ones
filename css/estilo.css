@@ -1,0 +1,775 @@
+/* =========================================================
+   Festival ONES · Hoja de estilos base (Entrega 3)
+   Contenido apilado: Flexbox, Grid, modo oscuro y movimiento reducido.
+
+   Índice
+   1. Reinicio
+   2. Variables
+   3. Estilos base (texto, enlaces, foco)
+   4. Composición y ritmo vertical
+   5. Componentes
+      5.1 Enlace de salto
+      5.2 Cabecera y menús
+      5.3 Contenido: tarjetas, citas, avisos, listas
+      5.4 Imágenes y galería
+      5.5 Tablas
+      5.6 Formularios
+      5.7 Preguntas frecuentes (details)
+      5.8 Pie de página
+   6. Adaptaciones
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. Reinicio
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, dl, dd,
+figure, blockquote, fieldset {
+    margin: 0;
+}
+
+img,
+picture,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* ---------------------------------------------------------
+   2. Variables
+   Todos los colores del sitio viven aquí y solo aquí.
+   --------------------------------------------------------- */
+:root {
+    /* Paleta: qué colores existen */
+    --azul-noche: #0B1D33;
+    --turquesa: #17A2A0;
+    --turquesa-oscuro: #0B6B6A;
+    --turquesa-profundo: #08504F;
+    --coral: #FF6B4A;
+    --arena: #F4E4C9;
+    --blanco: #FAF7F2;
+    --crema: #F1EDE5;
+    --gris-azulado: #4B5A6B;
+    --gris-campo: #5F6B7A;
+    --gris-linea: #CFC8BA;
+    --rojo-error: #B3261E;
+
+    /* Paleta del modo oscuro */
+    --azul-oscuro: #07131F;
+    --azul-superficie: #16304F;
+    --azul-suave: #12263F;
+    --azul-linea: #34506F;
+    --azul-campo: #8FA3B8;
+    --turquesa-claro: #5FD0CE;
+    --turquesa-hover: #9BE7E5;
+    --gris-claro: #B7C2CE;
+    --rojo-claro: #FF8A80;
+
+    /* Funciones: para qué se usa cada uno */
+    --color-texto: var(--azul-noche);
+    --color-texto-suave: var(--gris-azulado);
+    --color-fondo: var(--blanco);
+    --color-fondo-pagina: var(--arena);
+    --color-superficie: var(--arena);
+    --color-superficie-suave: var(--crema);
+    --color-enlace: var(--turquesa-oscuro);
+    --color-enlace-hover: var(--turquesa-profundo);
+    --color-acento: var(--coral);
+    --color-decorativo: var(--turquesa);
+    --color-borde: var(--gris-linea);
+    --color-borde-campo: var(--gris-campo);
+    --color-error: var(--rojo-error);
+    --color-foco: var(--azul-noche);
+    --color-foco-claro: var(--arena);
+    --color-sobre-acento: var(--azul-noche);
+
+    /* Escala de espaciado */
+    --esp-xs: 0.5rem;
+    --esp-s: 1rem;
+    --esp-m: 1.5rem;
+    --esp-l: 3rem;
+    --esp-xl: 5rem;
+
+    /* Familias tipográficas */
+    --fuente-titulos: Georgia, "Times New Roman", serif;
+    --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto,
+                    "Helvetica Neue", Arial, sans-serif;
+
+    /* Escala tipográfica (razón 1,25) */
+    --texto-s: 0.875rem;
+    --texto-m: 1rem;
+    --texto-l: 1.25rem;
+    --texto-xl: 1.563rem;
+    --texto-2xl: 1.953rem;
+    --texto-3xl: 2.441rem;
+
+    /* Interlineado */
+    --interlineado-texto: 1.6;
+    --interlineado-titulo: 1.2;
+
+    /* Anchos y forma */
+    --ancho-pagina: 64rem;
+    --ancho-texto: 70ch;
+    --ancho-campo: 32rem;
+    --radio: 0.5rem;
+    --sombra-tarjeta: 0 8px 24px rgb(11 29 51 / 15%);
+
+    /* Capas (z-index) */
+    --z-normal: 1;
+    --z-cabecera: 10;
+    --z-salto: 100;
+}
+
+
+/* ---------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------- */
+html {
+    background-color: var(--color-fondo-pagina);
+}
+
+body {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-m);
+    line-height: var(--interlineado-texto);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    line-height: var(--interlineado-titulo);
+}
+
+h1 {
+    font-size: var(--texto-2xl);
+}
+
+h2 {
+    font-size: var(--texto-xl);
+}
+
+h3 {
+    font-size: var(--texto-l);
+}
+
+small {
+    font-size: var(--texto-s);
+}
+
+strong,
+th,
+dt,
+summary,
+legend {
+    font-weight: 700;
+}
+
+s {
+    color: var(--color-texto-suave);
+}
+
+address {
+    font-style: normal;
+}
+
+/* Enlaces: siempre subrayados, para que no dependan solo del color */
+a {
+    color: var(--color-enlace);
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+a:hover {
+    color: var(--color-enlace-hover);
+}
+
+/* Enlaces externos: se marcan con una flecha (decoración) */
+a[href^="http"]::after {
+    content: " \2197";
+    font-size: 0.875em;
+}
+
+/* Foco visible en todos los elementos interactivos */
+:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+}
+
+::selection {
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+}
+
+
+/* ---------------------------------------------------------
+   4. Composición y ritmo vertical
+   --------------------------------------------------------- */
+
+/* La página es una columna centrada */
+body {
+    max-width: var(--ancho-pagina);
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Evita el desbordamiento horizontal: los hijos de la rejilla pueen encoger*/
+body > * {
+    min-width: 0;
+}
+
+main {
+    padding: var(--esp-m) var(--esp-m) var(--esp-l);
+}
+
+/* Ancho de lectura cómodo (45-75 caracteres por línea) */
+main p,
+main ul,
+main ol,
+main dl,
+main details {
+    max-width: var(--ancho-texto);
+}
+
+/* Ritmo vertical: el espacio lo pone el contenedor, no el elemento.
+   Separa todo hermano que viene después de otro. */
+main > * + *,
+section > * + *,
+article > * + *,
+form > * + *,
+fieldset > p + p {
+    margin-top: var(--esp-s);
+}
+
+/* Más aire antes de cada sección */
+section {
+    margin-top: var(--esp-l);
+}
+
+/* Y antes de los subtítulos que no abren su bloque */
+h2:not(:first-child),
+h3:not(:first-child) {
+    margin-top: var(--esp-m);
+}
+
+/* El destino de un enlace interno no queda bajo la cabecera fija */
+:target {
+    scroll-margin-top: 8rem;
+}
+
+/* Listas del contenido */
+ul,
+ol {
+    padding-left: var(--esp-m);
+}
+
+main li + li {
+    margin-top: 0.25rem;
+}
+
+li::marker {
+    color: var(--color-enlace);
+}
+
+dt + dd {
+    margin-top: 0.25rem;
+}
+
+dd + dt {
+    margin-top: var(--esp-s);
+}
+
+
+/* ---------------------------------------------------------
+   5. Componentes
+   --------------------------------------------------------- */
+
+/* 5.1 Enlace de salto: oculto hasta que recibe el foco */
+.salto {
+    position: absolute;
+    top: -6rem;
+    left: 0;
+    z-index: var(--z-salto);
+    padding: 0.75rem var(--esp-s);
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.salto:focus {
+    top: 0;
+}
+
+/* 5.2 Cabecera y menús */
+@media (min-height: 40rem) {
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--esp-xs) var(--esp-s);
+        padding: var(--esp-m) var(--esp-m) var(--esp-s);
+        background-color: var(--color-superficie);
+        border-bottom: 4px solid var(--color-decorativo);
+
+    }
+}
+header p {
+    flex-basis: 100%;
+    order: 3;
+    font-size: var(--texto-s);
+}
+
+/* Todos los menús: lista sin viñetas con enlaces en línea */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-xs);
+    margin-right: var(--esp-xs);
+}
+
+nav li + li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-xs);
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radio);
+    color: var(--color-texto);
+    font-weight: 600;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+/* Menú desplegable de la cabecera (móvil) */
+.menu-movil summary {
+    padding: var(--esp-xs) var(--esp-s);
+    border: 1px solid currentColor;
+    border-radius: var(--radio);
+    list-style: none;
+}
+
+.menu-movil ul {
+    flex-direction: column;
+    margin-top: var(--esp-s);
+}
+
+nav a:hover {
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+/* Página actual: el mismo atributo que usa el lector de pantalla */
+nav a[aria-current="page"] {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+/* Índices dentro del contenido: mismo menú, con borde */
+main nav a {
+    border: 1px solid var(--color-borde-campo);
+}
+
+/* 5.3 Contenido */
+
+/* Tarjetas de artista */
+article {
+    position: relative;
+    padding: var(--esp-m);
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    flex: 1 1 18rem;
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+
+}
+
+article:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-tarjeta);
+    border-color: var(--color-texto);
+}
+
+.etiqueta-agotado {
+    position: absolute;
+    top: var(--esp-xs);
+    right: var(--esp-xs);
+    z-index: var(--z-normal);
+    padding: 0.25rem 0.75rem;
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-size: var(--texto-s);
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+
+
+article img{
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Las secciones que contienen tarjeta: rejilla flexible */
+section:has(> article) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-m);
+}
+
+/*El título de la sección ocupa toda la línea */
+section:has(> article) > h2 {
+    flex-basis: 100%;
+}
+
+/* Quita el margen de tirmo vertical: ahora lo pone gap */
+section:has(> article) > * + * {
+    margin-top: 0;
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+/* Cita de la directora */
+blockquote {
+    padding-left: var(--esp-m);
+    border-left: 4px solid var(--color-acento);
+}
+
+blockquote p {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-l);
+    font-style: italic;
+}
+
+figcaption {
+    margin-top: var(--esp-xs);
+    font-size: var(--texto-s);
+    color: var(--color-texto-suave);
+}
+
+/* Aviso de última hora */
+aside {
+    padding: var(--esp-m);
+    background-color: var(--color-superficie);
+    border-left: 4px solid var(--color-acento);
+    border-radius: var(--radio);
+}
+
+/* 5.4 Imágenes y galería */
+main img {
+    border-radius: var(--radio);
+}
+
+figure img {
+    width: 100%;
+    max-width: 40rem;
+}
+
+/* En la galería cada figura está dentro de un enlace */
+main > a {
+    display: block;
+}
+
+a figure img {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* Galería: la página que tiene enlaces con figuras pasa a ser rejilla */
+main:has(> a > figure) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--esp-m);
+}
+
+/* El título y la introducción ocupan toda la fila */
+main:has(> a > figure) > h1,
+main:has(> a > figure) > p {
+    grid-column: 1 / -1;
+}
+
+/* Ahora el espacio lo pone gap, no el margen de ritmo vertical */
+main:has(> a > figure) > * {
+    margin-top: 0;
+}
+
+/* Iconos decorativos dentro de texto */
+address img {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0;
+    vertical-align: middle;
+}
+
+/* 5.5 Tablas */
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding-bottom: var(--esp-xs);
+    font-weight: 700;
+    text-align: left;
+}
+
+th,
+td {
+    padding: var(--esp-xs) var(--esp-s);
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+}
+
+thead th {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--color-superficie-suave);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tfoot td {
+    background-color: var(--color-superficie);
+    font-size: var(--texto-s);
+}
+
+/* 5.6 Formularios */
+fieldset {
+    padding: var(--esp-s) var(--esp-m) var(--esp-m);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio);
+}
+
+legend {
+    padding: 0 var(--esp-xs);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: var(--ancho-campo);
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Casillas y botones de opción: ocupan lo justo y van junto a su etiqueta */
+input[type="checkbox"],
+input[type="radio"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+    display: inline;
+    font-weight: 400;
+}
+
+::placeholder {
+    color: var(--color-texto-suave);
+}
+
+/* Validación visual: el campo se marca en rojo solo mientras se edita
+   y no es válido, o si ya tiene texto de ejemplo y se ha escrito algo mal.
+   Así los campos obligatorios vacíos no aparecen en rojo al cargar. */
+input:focus:invalid,
+textarea:focus:invalid,
+input[placeholder]:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error);
+}
+
+button {
+    padding: 0.75rem var(--esp-m);
+    border: 0;
+    border-radius: var(--radio);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+button:hover {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+/* 5.7 Preguntas frecuentes */
+main details {
+    padding: 0.75rem var(--esp-s);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+main details > * + * {
+    margin-top: var(--esp-xs);
+}
+
+summary {
+    cursor: pointer;
+}
+
+/* 5.8 Pie de página */
+footer {
+    padding: var(--esp-l) var(--esp-m);
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+}
+
+footer > * + * {
+    margin-top: var(--esp-s);
+}
+
+footer a {
+    color: var(--arena);
+}
+
+footer a:hover {
+    color: var(--blanco);
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-xs) var(--esp-m);
+    padding: 0;
+    list-style: none;
+}
+
+footer :focus-visible {
+    outline-color: var(--color-foco-claro);
+}
+
+
+/* ---------------------------------------------------------
+   6. Adaptaciones
+   --------------------------------------------------------- */
+@media (min-width: 48rem) {
+    h1 {
+        font-size: var(--texto-3xl);
+    }
+
+    main {
+        padding-left: var(--esp-l);
+        padding-right: var(--esp-l);
+    }
+
+    header,
+    footer {
+        padding-left: var(--esp-l);
+        padding-right: var(--esp-l);
+    }
+}
+
+@media (min-width: 56rem) {
+    .menu-movil summary {
+        display: none;
+    }
+
+    .menu-movil::details-content{
+        content-visibility: visible;
+    }
+
+    .menu-movil ul {
+        flex-direction: row;
+        margin-top: 0;
+    }
+}
+
+/* Modo oscuro: solo se redefinen las funciones de color */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-texto: var(--blanco);
+        --color-texto-suave: var(--gris-claro);
+        --color-fondo: var(--azul-noche);
+        --color-fondo-pagina: var(--azul-oscuro);
+        --color-superficie: var(--azul-superficie);
+        --color-superficie-suave: var(--azul-suave);
+        --color-enlace: var(--turquesa-claro);
+        --color-enlace-hover: var(--turquesa-hover);
+        --color-borde: var(--azul-linea);
+        --color-borde-campo: var(--azul-campo);
+        --color-error: var(--rojo-claro);
+        --color-foco: var(--blanco);
+    }
+
+    /* El logotipo es oscuro: se le pone un fondo claro */
+    header > a:first-child {
+        padding: var(--esp-xs);
+        border-radius: var(--radio);
+        background-color: var(--arena);
+    }
+}
+
+/* Respeta a quien pide menos animación */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
